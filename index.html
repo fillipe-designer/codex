@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Código Masculino — C.O.D.E.X | O Sistema Definitivo de Atração</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Raleway:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* ====================================================
+   RESET & VARIABLES
+==================================================== */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  /* COR PRINCIPAL: BRANCA | SECUNDÁRIA: PRETA degradê */
+  --bg:       #ffffff;
+  --bg-alt:   #f5f5f3;
+  --bg-dark:  #0a0a0a;
+  --ink:      #0a0a0a;
+  --ink-65:   rgba(10,10,10,0.65);
+  --ink-40:   rgba(10,10,10,0.40);
+  --ink-15:   rgba(10,10,10,0.15);
+  --ink-07:   rgba(10,10,10,0.07);
+  --white:    #ffffff;
+
+  --grad-ink:   linear-gradient(135deg,#000 0%,#3a3a3a 50%,#111 100%);
+  --grad-shine: linear-gradient(90deg,#777,#000,#333,#000,#777);
+
+  --card-border: rgba(10,10,10,0.10);
+  --shadow-xs:   0 2px 10px rgba(0,0,0,0.06);
+  --shadow-sm:   0 4px 20px rgba(0,0,0,0.08);
+  --shadow-md:   0 12px 40px rgba(0,0,0,0.13);
+  --shadow-lg:   0 24px 70px rgba(0,0,0,0.18);
+
+  --book-w: 220px;
+  --book-h: 308px;
+  --book-d: 32px;
+
+  --fd:'Cinzel',serif;
+  --fb:'Raleway',sans-serif;
+  --ease: all 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb);overflow-x:hidden;line-height:1.78}
+
+/* scrollbar */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg-alt)}
+::-webkit-scrollbar-thumb{background:#bbb;border-radius:3px}
+
+/* ====================================================
+   TYPOGRAPHY HELPERS
+==================================================== */
+h1,h2,h3,h4{font-family:var(--fd);letter-spacing:.05em;line-height:1.18}
+
+/* gradient black text */
+.ink-text{
+  background:var(--grad-ink);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+/* animated shimmer black */
+.ink-shine{
+  background:var(--grad-shine);background-size:300% auto;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:shine 4s linear infinite;
+}
+/* white gradient for dark sections */
+.white-grad{
+  background:linear-gradient(135deg,#fff 0%,#ccc 50%,#fff 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+@keyframes shine{0%{background-position:0 center}100%{background-position:300% center}}
+
+/* ====================================================
+   PARTICLES CANVAS
+==================================================== */
+#pcanvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.45}
+
+/* ====================================================
+   NAVBAR
+==================================================== */
+.navbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:68px;padding:0 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(255,255,255,0.80);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  border-bottom:1px solid var(--ink-15);
+  transition:var(--ease);
+}
+.navbar.scrolled{background:rgba(255,255,255,0.97);height:58px;box-shadow:var(--shadow-sm)}
+
+.nav-logo{
+  font-family:var(--fd);font-size:.88rem;font-weight:700;
+  letter-spacing:.22em;text-decoration:none;color:var(--ink);
+  display:flex;align-items:center;gap:.35rem;
+}
+.nav-logo .dot{font-size:1.2rem;line-height:1;opacity:.4}
+
+.nav-links{display:flex;align-items:center;gap:2rem;list-style:none}
+.nav-links a{
+  text-decoration:none;color:var(--ink-65);
+  font-size:.7rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;
+  position:relative;transition:color .3s;
+}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--ink);transition:width .3s}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{width:100%}
+
+.nav-cta{
+  background:var(--ink)!important;color:var(--white)!important;
+  padding:.44rem 1.1rem;border-radius:2px;font-weight:700!important;
+  transition:var(--ease)!important;
+}
+.nav-cta::after{display:none!important}
+.nav-cta:hover{background:#333!important;box-shadow:var(--shadow-md);transform:translateY(-2px)!important}
+
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;z-index:1010}
+.hamburger span{display:block;width:24px;height:2px;background:var(--ink);border-radius:2px;transition:var(--ease)}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+/* ====================================================
+   MOBILE MENU
+==================================================== */
+.mob-menu{
+  display:none;position:fixed;inset:0;z-index:999;
+  background:rgba(255,255,255,0.98);
+  flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;
+  backdrop-filter:blur(30px);
+}
+.mob-menu.open{display:flex}
+.mob-menu a{text-decoration:none;color:var(--ink-65);font-family:var(--fd);font-size:1.4rem;letter-spacing:.15em;transition:color .3s}
+.mob-menu a:hover{color:var(--ink)}
+.mob-menu .mob-cta{color:var(--white)!important;background:var(--ink);padding:.7rem 2.2rem;border-radius:2px}
+
+/* ====================================================
+   LAYOUT BASE
+==================================================== */
+section{position:relative;z-index:1}
+.container{max-width:1100px;margin:0 auto;padding:0 5%}
+
+.sec-label{font-size:.66rem;letter-spacing:.45em;text-transform:uppercase;color:var(--ink-40);margin-bottom:.8rem;display:block}
+.sec-title{font-size:clamp(1.8rem,4vw,3rem);margin-bottom:1.5rem}
+
+.divider{width:100%;height:1px;background:linear-gradient(to right,transparent,var(--ink-40),transparent);position:relative;z-index:1}
+
+.sep{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem}
+.sep-l{flex:1;height:1px;background:linear-gradient(to right,transparent,var(--ink-15))}
+.sep-l:last-child{background:linear-gradient(to left,transparent,var(--ink-15))}
+.sep-d{width:6px;height:6px;background:var(--ink);transform:rotate(45deg);flex-shrink:0;opacity:.3}
+
+/* ====================================================
+   BUTTONS
+==================================================== */
+.btn{
+  display:inline-flex;align-items:center;gap:.7rem;
+  text-decoration:none;cursor:pointer;border:none;
+  font-family:var(--fd);font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  border-radius:2px;transition:var(--ease);position:relative;overflow:hidden;
+}
+/* solid black */
+.btn-dark{background:var(--ink);color:var(--white);padding:1rem 2.5rem;font-size:.88rem}
+.btn-dark::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);transform:translateX(-100%);transition:transform .6s}
+.btn-dark:hover::before{transform:translateX(100%)}
+.btn-dark:hover{background:#222;box-shadow:var(--shadow-lg);transform:translateY(-4px) scale(1.02)}
+/* outline */
+.btn-outline{background:transparent;border:1.5px solid var(--ink-40);color:var(--ink);padding:.9rem 2rem;font-size:.82rem}
+.btn-outline:hover{border-color:var(--ink);background:var(--ink-07);transform:translateY(-3px)}
+/* white (for dark bg) */
+.btn-white{background:var(--white);color:var(--ink);padding:1rem 2.5rem;font-size:.88rem}
+.btn-white:hover{background:#eee;box-shadow:0 12px 40px rgba(255,255,255,.2);transform:translateY(-4px) scale(1.02)}
+
+/* ====================================================
+   HERO
+==================================================== */
+#inicio{min-height:100vh;display:flex;align-items:center;padding-top:68px;background:var(--bg);overflow:hidden}
+
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;padding:4rem 0}
+
+.hero-text h1{font-size:clamp(2.2rem,5vw,4.4rem);margin-bottom:1.4rem;color:var(--ink)}
+.hero-text p{font-size:clamp(.95rem,1.8vw,1.1rem);color:var(--ink-65);max-width:500px;margin-bottom:2rem}
+
+.hero-badges{display:flex;flex-wrap:wrap;gap:.65rem;margin-bottom:2rem}
+.badge{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.36rem .8rem;font-size:.68rem;font-weight:600;letter-spacing:.1em;
+  border:1px solid var(--ink-15);border-radius:2px;
+  background:var(--white);color:var(--ink-65);box-shadow:var(--shadow-xs);
+}
+
+.hero-btns{display:flex;flex-wrap:wrap;gap:.9rem}
+
+/* ====================================================
+   3D BOOK  — keeps dark/gold aesthetic (is the product)
+==================================================== */
+.book-wrap{display:flex;justify-content:center;align-items:center;perspective:1400px;padding:2.5rem}
+.book-scene{position:relative;display:inline-block}
+
+.book-glow{
+  position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);
+  width:160px;height:28px;
+  background:radial-gradient(ellipse,rgba(0,0,0,0.20) 0%,transparent 70%);
+  filter:blur(10px);
+  animation:glowPulse 3.5s ease-in-out infinite;
+}
+@keyframes glowPulse{
+  0%,100%{opacity:.5;transform:translateX(-50%) scaleX(1)}
+  50%{opacity:.9;transform:translateX(-50%) scaleX(1.3)}
+}
+
+.book{width:var(--book-w);height:var(--book-h);position:relative;transform-style:preserve-3d;cursor:pointer;animation:bookFloat 7s ease-in-out infinite}
+@keyframes bookFloat{
+  0%,100%{transform:rotateX(8deg) rotateY(-32deg) translateY(0)}
+  50%     {transform:rotateX(8deg) rotateY(-8deg)  translateY(-28px)}
+}
+.book>div{position:absolute}
+
+/* FRONT */
+.b-front{
+  width:var(--book-w);height:var(--book-h);
+  background:linear-gradient(160deg,#1a1200 0%,#060500 45%,#0a0a00 100%);
+  overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:18px;border-radius:0 4px 4px 0;box-shadow:inset -3px 0 8px rgba(0,0,0,.5);
+}
+.b-front::before{
+  content:'';position:absolute;inset:0;
+  background:
+    repeating-linear-gradient(0deg,transparent,transparent 28px,rgba(212,175,55,.022) 28px,rgba(212,175,55,.022) 29px),
+    repeating-linear-gradient(90deg,transparent,transparent 28px,rgba(212,175,55,.022) 28px,rgba(212,175,55,.022) 29px),
+    radial-gradient(ellipse at 50% 40%,rgba(212,175,55,.07) 0%,transparent 65%);
+}
+.b-front::after{content:'';position:absolute;inset:10px;border:1px solid rgba(212,175,55,.28)}
+
+.c-corner{position:absolute;width:20px;height:20px;border-color:#D4AF37;border-style:solid;opacity:.55;z-index:1}
+.c-corner.tl{top:16px;left:16px;border-width:2px 0 0 2px}
+.c-corner.tr{top:16px;right:16px;border-width:2px 2px 0 0}
+.c-corner.bl{bottom:16px;left:16px;border-width:0 0 2px 2px}
+.c-corner.br{bottom:16px;right:16px;border-width:0 2px 2px 0}
+
+.c-line{width:75%;height:1px;background:linear-gradient(to right,transparent,#D4AF37,transparent);position:relative;z-index:1}
+.c-line:first-of-type{margin-bottom:12px}
+.c-line:last-of-type{margin-top:12px}
+
+.c-sub{font-family:var(--fd);font-size:.42rem;letter-spacing:.38em;color:rgba(212,175,55,.62);text-align:center;text-transform:uppercase;position:relative;z-index:1;margin-bottom:8px}
+.c-icon{font-size:1.9rem;color:#D4AF37;position:relative;z-index:1;margin:6px 0;filter:drop-shadow(0 0 12px rgba(212,175,55,.7));animation:iconPulse 3s ease-in-out infinite}
+@keyframes iconPulse{0%,100%{filter:drop-shadow(0 0 8px rgba(212,175,55,.5))}50%{filter:drop-shadow(0 0 18px rgba(212,175,55,.9))}}
+.c-title{font-family:var(--fd);font-size:1rem;font-weight:700;text-align:center;color:#FFD700;letter-spacing:.1em;text-transform:uppercase;position:relative;z-index:1}
+.c-codex{font-family:var(--fd);font-size:1.75rem;font-weight:900;letter-spacing:.28em;text-align:center;background:linear-gradient(180deg,#FFD700,#D4AF37,#8B6914);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;position:relative;z-index:1;margin:4px 0;filter:drop-shadow(0 0 6px rgba(212,175,55,.4))}
+.c-edition{font-family:var(--fb);font-size:.42rem;letter-spacing:.3em;color:rgba(212,175,55,.42);text-transform:uppercase;position:relative;z-index:1}
+
+.b-spine{width:var(--book-d);height:var(--book-h);background:linear-gradient(to right,#1a0d00,#8B6914 40%,#C49A28 60%,#2a1800);top:0;left:0;transform-origin:right center;transform:rotateY(-90deg);border-radius:2px 0 0 2px;display:flex;align-items:center;justify-content:center}
+.spine-text{font-family:var(--fd);font-size:.48rem;font-weight:700;letter-spacing:.18em;color:rgba(0,0,0,.8);writing-mode:vertical-lr;text-orientation:mixed;transform:rotate(180deg);text-transform:uppercase}
+
+.b-back{width:var(--book-w);height:var(--book-h);background:linear-gradient(to bottom,#0d0d00,#000);transform:rotateY(180deg) translateZ(0);border-radius:4px 0 0 4px}
+.b-pages{width:var(--book-d);height:calc(var(--book-h) - 8px);top:4px;right:0;background:repeating-linear-gradient(to right,#ebe3c8 0,#d8cc9a 1px,#f0e8d0 2px,#e8dfc0 3px);transform-origin:left center;transform:rotateY(90deg)}
+.b-top{width:var(--book-w);height:var(--book-d);top:0;left:0;background:linear-gradient(to bottom,#8B6914,#D4AF37,#8B6914);transform-origin:top center;transform:rotateX(90deg)}
+.b-bot{width:var(--book-w);height:var(--book-d);bottom:0;left:0;background:linear-gradient(to bottom,#5a3d00,#8B6914);transform-origin:bottom center;transform:rotateX(-90deg)}
+
+/* ====================================================
+   SECTIONS
+==================================================== */
+.sec{padding:7rem 0}
+.sec-alt{background:var(--bg-alt)}
+.sec-dark{background:var(--bg-dark);color:var(--white)}
+
+/* ====================================================
+   PAIN CARDS
+==================================================== */
+.pain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.3rem;margin-top:3rem}
+.pain-card{
+  background:var(--white);border:1px solid var(--card-border);
+  padding:2rem;border-radius:3px;
+  position:relative;overflow:hidden;transition:var(--ease);box-shadow:var(--shadow-xs);
+}
+.pain-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,#000,#555)}
+.pain-card:hover{box-shadow:var(--shadow-md);transform:translateY(-6px);border-color:var(--ink-40)}
+.pain-card i{font-size:1.35rem;color:var(--ink);margin-bottom:.9rem;display:block;opacity:.7}
+.pain-card h3{font-size:.9rem;margin-bottom:.5rem;letter-spacing:.04em;color:var(--ink)}
+.pain-card p{font-size:.83rem;color:var(--ink-65);line-height:1.65}
+
+/* ====================================================
+   STATS
+==================================================== */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:3rem}
+.stat-c{background:var(--white);border:1px solid var(--card-border);padding:1.6rem;border-radius:3px;text-align:center;box-shadow:var(--shadow-xs);transition:var(--ease)}
+.stat-c:hover{box-shadow:var(--shadow-md);transform:translateY(-4px)}
+.stat-n{font-family:var(--fd);font-size:2rem;font-weight:900;display:block;color:var(--ink)}
+.stat-l{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-40)}
+
+/* ====================================================
+   MODULES
+==================================================== */
+.mod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.4rem;margin-top:3rem}
+.mod-card{
+  background:var(--white);border:1px solid var(--card-border);
+  padding:2.3rem;border-radius:3px;
+  position:relative;overflow:hidden;transition:var(--ease);box-shadow:var(--shadow-xs);
+}
+.mod-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(to right,transparent,var(--ink),transparent);transform:scaleX(0);transition:transform .4s}
+.mod-card:hover::after{transform:scaleX(1)}
+.mod-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-9px);border-color:var(--ink-40)}
+.mod-letter{font-family:var(--fd);font-size:5rem;font-weight:900;line-height:1;position:absolute;top:1rem;right:1.2rem;opacity:.06;color:var(--ink)}
+.mod-icon{font-size:1.8rem;color:var(--ink);margin-bottom:1rem;display:block;opacity:.75}
+.mod-title{font-size:.92rem;font-weight:700;letter-spacing:.08em;color:var(--ink);margin-bottom:.7rem}
+.mod-desc{font-size:.84rem;color:var(--ink-65);line-height:1.7;margin-bottom:1rem}
+.mod-list{list-style:none;display:flex;flex-direction:column;gap:.32rem}
+.mod-list li{font-size:.78rem;color:var(--ink-65);display:flex;align-items:center;gap:.5rem;padding:.22rem 0;border-bottom:1px solid var(--ink-07)}
+.mod-list li::before{content:'▸';color:var(--ink);font-size:.65rem;flex-shrink:0;opacity:.45}
+
+/* ====================================================
+   REFERENCE BOOKS SCROLL
+==================================================== */
+.books-track{display:flex;gap:1.5rem;overflow-x:auto;padding:1.5rem 0 2rem;scrollbar-width:thin;scrollbar-color:#ccc transparent;-webkit-overflow-scrolling:touch}
+.books-track::-webkit-scrollbar{height:4px}
+.books-track::-webkit-scrollbar-thumb{background:#ccc;border-radius:2px}
+
+.ref-book{flex-shrink:0;cursor:pointer;transition:transform .4s ease}
+.ref-book:hover{transform:translateY(-12px) rotateY(-12deg)}
+
+.rb-cover{width:130px;height:182px;border-radius:2px 8px 8px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.9rem;text-align:center;position:relative;overflow:hidden;box-shadow:6px 8px 28px rgba(0,0,0,.22),-2px 0 6px rgba(0,0,0,.12)}
+.rb-cover::before{content:'';position:absolute;top:0;left:0;width:9px;height:100%;background:rgba(0,0,0,.2)}
+.rb-icon{font-size:2.2rem;margin-bottom:.7rem;position:relative;z-index:1}
+.rb-title{font-family:var(--fd);font-size:.66rem;font-weight:700;line-height:1.3;position:relative;z-index:1}
+.rb-author{font-size:.58rem;margin-top:.35rem;opacity:.7;position:relative;z-index:1}
+.rb-label{text-align:center;margin-top:.7rem;font-size:.68rem;color:var(--ink-65)}
+
+/* ====================================================
+   MENTOR CARDS
+==================================================== */
+.mentor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.3rem;margin-top:3rem}
+.mentor-c{background:var(--white);border:1px solid var(--card-border);padding:2rem;border-radius:3px;text-align:center;box-shadow:var(--shadow-xs);transition:var(--ease)}
+.mentor-c:hover{box-shadow:var(--shadow-md);transform:translateY(-6px);border-color:var(--ink-40)}
+.mentor-av{width:66px;height:66px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:1.3rem;font-weight:900;color:var(--white);margin:0 auto 1rem;box-shadow:var(--shadow-md)}
+.mentor-name{font-size:.9rem;font-weight:700;letter-spacing:.07em;margin-bottom:.25rem;color:var(--ink)}
+.mentor-role{font-size:.66rem;color:var(--ink-65);letter-spacing:.12em;text-transform:uppercase}
+.mentor-desc{font-size:.8rem;color:var(--ink-65);margin-top:.8rem;line-height:1.65}
+
+/* ====================================================
+   TESTIMONIALS
+==================================================== */
+.test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.3rem;margin-top:3rem}
+.test-c{background:var(--white);border:1px solid var(--card-border);padding:2rem;border-radius:3px;box-shadow:var(--shadow-xs);transition:var(--ease)}
+.test-c:hover{box-shadow:var(--shadow-md);transform:translateY(-4px)}
+.stars{color:#111;font-size:.8rem;letter-spacing:.1em;margin-bottom:.7rem}
+.quote{font-size:3.5rem;font-family:Georgia,serif;color:var(--ink);opacity:.10;line-height:.8;margin-bottom:-.2rem}
+.test-text{font-size:.87rem;color:var(--ink-65);font-style:italic;line-height:1.75;margin-bottom:1.5rem}
+.test-author{display:flex;align-items:center;gap:.8rem}
+.author-av{width:40px;height:40px;border-radius:50%;flex-shrink:0;background:var(--ink);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:.8rem;font-weight:700;color:var(--white)}
+.author-info strong{display:block;font-size:.83rem;font-weight:600;color:var(--ink)}
+.author-info span{font-size:.7rem;color:var(--ink-65)}
+
+/* ====================================================
+   GUARANTEE — dark card on white bg
+==================================================== */
+.guar-box{
+  background:var(--ink);color:var(--white);
+  padding:3rem;border-radius:3px;
+  display:grid;grid-template-columns:auto 1fr;gap:3rem;align-items:center;
+  box-shadow:var(--shadow-lg);
+}
+.guar-badge{width:120px;height:120px;border-radius:50%;flex-shrink:0;border:2px solid rgba(255,255,255,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;animation:glowPulse 3.5s ease-in-out infinite}
+.guar-num{font-family:var(--fd);font-size:3rem;font-weight:900;line-height:1;color:var(--white)}
+.guar-lbl{font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.guar-text h3{font-size:1.35rem;margin-bottom:1rem;color:var(--white)}
+.guar-text p{font-size:.88rem;color:rgba(255,255,255,.6);line-height:1.75}
+
+/* ====================================================
+   FINAL CTA — full dark section
+==================================================== */
+#acesso{padding:8rem 0;background:var(--bg-dark);position:relative;overflow:hidden}
+#acesso::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.04) 0%,transparent 65%);pointer-events:none}
+
+.cta-center{text-align:center;max-width:700px;margin:0 auto}
+.cta-center h2{font-size:clamp(2rem,4vw,3.4rem);margin-bottom:1.2rem;color:var(--white)}
+.cta-center>p{color:rgba(255,255,255,.48);font-size:1rem;margin-bottom:2.5rem}
+
+.countdown-row{display:flex;gap:.9rem;justify-content:center;margin-bottom:1.2rem}
+.cd-item{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:.7rem 1.1rem;border-radius:3px;text-align:center;min-width:68px}
+.cd-num{font-family:var(--fd);font-size:1.8rem;font-weight:900;display:block;color:var(--white)}
+.cd-lbl{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.32)}
+
+.price-box{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+  padding:2.5rem;border-radius:3px;margin-top:2rem;position:relative;overflow:hidden;
+}
+.price-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,rgba(255,255,255,.25),transparent)}
+.price-old{font-size:.95rem;color:rgba(255,255,255,.26);text-decoration:line-through}
+.price-now{font-family:var(--fd);font-size:3.8rem;font-weight:900;line-height:1.1;margin:.3rem 0;color:var(--white)}
+.price-inst{font-size:.82rem;color:rgba(255,255,255,.38);margin-bottom:1.5rem}
+
+.inc-list{list-style:none;display:flex;flex-direction:column;gap:.45rem;margin:1.5rem 0}
+.inc-list li{font-size:.83rem;color:rgba(255,255,255,.56);display:flex;align-items:center;gap:.6rem;justify-content:center}
+.inc-list li i{color:var(--white);font-size:.78rem;opacity:.75}
+
+.cta-disc{font-size:.7rem;color:rgba(255,255,255,.26);margin-top:1.2rem;line-height:2}
+
+/* ====================================================
+   FLOATING BAR
+==================================================== */
+.float-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:900;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(20px);
+  border-top:1px solid var(--ink-15);
+  padding:.7rem 5%;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  box-shadow:0 -4px 24px rgba(0,0,0,.09);
+  transform:translateY(100%);transition:transform .45s ease;
+}
+.float-bar.show{transform:translateY(0)}
+.float-bar-text{font-size:.8rem;color:var(--ink-65)}
+.float-bar-text strong{color:var(--ink)}
+
+/* ====================================================
+   FOOTER
+==================================================== */
+footer{padding:3rem 0;border-top:1px solid var(--ink-15);text-align:center;position:relative;z-index:1;background:var(--bg)}
+.foot-logo{font-family:var(--fd);font-size:1.1rem;font-weight:700;color:var(--ink);letter-spacing:.25em;margin-bottom:.8rem}
+footer p{font-size:.75rem;color:var(--ink-40);line-height:1.8}
+footer a{color:var(--ink-40);text-decoration:none}
+
+/* ====================================================
+   SCROLL REVEAL
+==================================================== */
+.reveal,.reveal-l,.reveal-r{transition:opacity .85s ease,transform .85s ease}
+.reveal{opacity:0;transform:translateY(38px)}
+.reveal-l{opacity:0;transform:translateX(-38px)}
+.reveal-r{opacity:0;transform:translateX(38px)}
+.reveal.in,.reveal-l.in,.reveal-r.in{opacity:1;transform:none}
+
+/* ====================================================
+   RESPONSIVE
+==================================================== */
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;text-align:center;gap:2.5rem}
+  .hero-text p{margin-left:auto;margin-right:auto}
+  .hero-badges,.hero-btns{justify-content:center}
+  .book-wrap{order:-1}
+  .about-grid{grid-template-columns:1fr!important;gap:2.5rem!important}
+  .guar-box{grid-template-columns:1fr;text-align:center}
+  .guar-badge{margin:0 auto}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .float-bar{flex-direction:column;text-align:center;padding:.9rem 5%}
+}
+@media(max-width:600px){
+  :root{--book-w:165px;--book-h:231px;--book-d:26px}
+  .pain-grid,.mod-grid,.mentor-grid,.test-grid{grid-template-columns:1fr}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .price-now{font-size:3rem}
+  .countdown-row{gap:.5rem}
+  .cd-item{min-width:58px;padding:.6rem .8rem}
+  .cd-num{font-size:1.5rem}
+  .sec{padding:5rem 0}
+  .guar-box{padding:2rem}
+}
+@media(max-width:380px){
+  :root{--book-w:142px;--book-h:199px;--book-d:22px}
+}
+</style>
+</head>
+<body>
+
+<canvas id="pcanvas"></canvas>
+
+<!-- ══════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <a href="#inicio" class="nav-logo">CÓDIGO <span class="dot">·</span> MASCULINO</a>
+  <ul class="nav-links">
+    <li><a href="#inicio">Início</a></li>
+    <li><a href="#conteudo">Conteúdo</a></li>
+    <li><a href="#mentores">Referências</a></li>
+    <li><a href="#garantia">Garantia</a></li>
+    <li><a href="https://pay.cakto.com.br/a5exsh2_883664" class="nav-cta" target="_blank" rel="noopener">Acessar Agora</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mob-menu" id="mobMenu">
+  <a href="#inicio" class="mob-link">Início</a>
+  <a href="#conteudo" class="mob-link">Conteúdo</a>
+  <a href="#mentores" class="mob-link">Referências</a>
+  <a href="#garantia" class="mob-link">Garantia</a>
+  <a href="https://pay.cakto.com.br/a5exsh2_883664" class="mob-link mob-cta" target="_blank" rel="noopener">Acessar Agora &rarr;</a>
+</div>
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section id="inicio">
+  <div class="container">
+    <div class="hero-grid">
+
+      <div class="hero-text reveal-l">
+        <span class="sec-label">&#x2B21; Sistema Exclusivo &middot; Resultados Reais</span>
+        <h1>O Sistema Que<br><span class="ink-shine">Nenhum Homem</span><br>Te Contou</h1>
+        <p>Reunimos décadas de psicologia, poder e sedução em um único livro. O <strong>C.O.D.E.X</strong> é o mapa que transforma homens comuns em homens extraordinários — na conquista, na presença e no domínio da própria vida.</p>
+        <div class="hero-badges">
+          <span class="badge"><i class="fas fa-file-alt"></i>&nbsp;10 Páginas Direto ao Ponto</span>
+          <span class="badge"><i class="fas fa-users"></i>&nbsp;+5.000 Homens</span>
+          <span class="badge"><i class="fas fa-star"></i>&nbsp;4.9 / 5 Estrelas</span>
+        </div>
+        <div class="hero-btns">
+          <a href="https://pay.cakto.com.br/a5exsh2_883664" class="btn btn-dark" target="_blank" rel="noopener"><i class="fas fa-unlock"></i>Quero o Acesso Agora</a>
+          <a href="#conteudo" class="btn btn-outline">Ver o Conteúdo</a>
+        </div>
+      </div>
+
+      <div class="book-wrap reveal-r">
+        <div class="book-scene">
+          <div class="book" id="book3d">
+            <div class="b-front">
+              <div class="c-corner tl"></div><div class="c-corner tr"></div>
+              <div class="c-corner bl"></div><div class="c-corner br"></div>
+              <div class="c-sub">O Sistema Definitivo de Atração</div>
+              <div class="c-line"></div>
+              <div class="c-icon"><i class="fas fa-chess-king"></i></div>
+              <div class="c-title">Código Masculino</div>
+              <div class="c-codex">C.O.D.E.X</div>
+              <div class="c-line"></div>
+              <div class="c-edition">Edição Exclusiva &middot; Volume I</div>
+            </div>
+            <div class="b-spine"><span class="spine-text">C.O.D.E.X · Código Masculino</span></div>
+            <div class="b-back"></div>
+            <div class="b-pages"></div>
+            <div class="b-top"></div>
+            <div class="b-bot"></div>
+          </div>
+          <div class="book-glow"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════
+     PAIN
+══════════════════════════════════════════ -->
+<section class="sec sec-alt" id="dor">
+  <div class="container">
+    <div class="reveal">
+      <div class="sep"><div class="sep-l"></div><div class="sep-d"></div><div class="sep-l"></div></div>
+      <span class="sec-label">Você se identifica?</span>
+      <h2 class="sec-title">A Maioria dos Homens <span class="ink-text">Sabota a Própria Atração</span> Sem Perceber</h2>
+      <p style="color:var(--ink-65);max-width:640px">Não é sorte. Não é aparência. Não é dinheiro. É uma questão de <em>código</em> — e o seu precisa ser reprogramado.</p>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card reveal"><i class="fas fa-comment-slash"></i><h3>Travamento na Abordagem</h3><p>Você vê a mulher certa, sente a oportunidade — e congela. A mente vai em branco. O momento passa. Para sempre.</p></div>
+      <div class="pain-card reveal"><i class="fas fa-user-friends"></i><h3>Zona de Amizade Crônica</h3><p>Você é "ótimo amigo", "parceiro incrível" — mas nunca o homem com quem elas realmente se envolvem. Isso tem solução.</p></div>
+      <div class="pain-card reveal"><i class="fas fa-eye-slash"></i><h3>Invisibilidade Social</h3><p>Você entra em ambientes, está presente — mas ninguém te nota. Nenhuma presença magnética. Nenhum impacto real.</p></div>
+      <div class="pain-card reveal"><i class="fas fa-repeat"></i><h3>Padrão de Rejeição</h3><p>Cada rejeição reforça a crença de que você não é suficiente. O ciclo se repete — até você entender o verdadeiro porquê.</p></div>
+      <div class="pain-card reveal"><i class="fas fa-chess"></i><h3>Falta de Frame Masculino</h3><p>Você cede demais, concorda com tudo, tenta agradar — e vai perdendo a atração que existia sem perceber o motivo.</p></div>
+      <div class="pain-card reveal"><i class="fas fa-compass"></i><h3>Sem Direção ou Propósito</h3><p>Mulheres percebem instintivamente homens sem missão. A falta de propósito emite sinais de fraqueza que destroem a atração.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════
+     ABOUT + STATS
+══════════════════════════════════════════ -->
+<section class="sec" id="sobre">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:4rem;align-items:center" class="about-grid">
+
+      <div class="reveal-l">
+        <div class="stats-row" style="grid-template-columns:repeat(2,1fr)">
+          <div class="stat-c"><span class="stat-n">+5K</span><span class="stat-l">Homens Transformados</span></div>
+          <div class="stat-c"><span class="stat-n">10</span><span class="stat-l">Páginas Diretas</span></div>
+          <div class="stat-c"><span class="stat-n">12+</span><span class="stat-l">Obras Referenciadas</span></div>
+          <div class="stat-c"><span class="stat-n">4.9★</span><span class="stat-l">Avaliação Média</span></div>
+        </div>
+      </div>
+
+      <div class="reveal-r">
+        <div class="sep"><div class="sep-l"></div><div class="sep-d"></div><div class="sep-l"></div></div>
+        <span class="sec-label">O que é o C.O.D.E.X</span>
+        <h2 class="sec-title">Não é um Livro de Dicas.<br><span class="ink-text">É um Sistema Completo.</span></h2>
+        <p style="color:var(--ink-65);margin-bottom:1.1rem">O <strong>Código Masculino — C.O.D.E.X</strong> é denso, direto e sem enrolação. 10 páginas que valem mais do que anos de tentativa e erro. Cada letra representa um pilar do homem de alto valor: <strong>Carisma, Oratória, Dominância, Emocionalidade e eXecução.</strong></p>
+        <p style="color:var(--ink-65);margin-bottom:1.1rem">Não ensinamos truques baratos. Ensinamos você a <em>ser</em> o tipo de homem que naturalmente atrai — por presença, não por performance. A metodologia integra os princípios das maiores obras sobre psicologia humana, poder e sedução já escritas.</p>
+        <p style="color:var(--ink-65);margin-bottom:2rem">Se você está disposto a mudar de verdade — este é o seu ponto de virada.</p>
+        <a href="https://pay.cakto.com.br/a5exsh2_883664" class="btn btn-dark" target="_blank" rel="noopener"><i class="fas fa-bolt"></i>Começar Agora</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════
+     MODULES
+══════════════════════════════════════════ -->
+<section class="sec sec-alt" id="conteudo">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <div class="sep" style="justify-content:center"><div class="sep-l" style="max-width:90px"></div><div class="sep-d"></div><div class="sep-l" style="max-width:90px"></div></div>
+      <span class="sec-label">O que está dentro</span>
+      <h2 class="sec-title">Os 5 Pilares do <span class="ink-text">Homem de Alto Valor</span></h2>
+      <p style="color:var(--ink-65);max-width:600px;margin:0 auto">Cada pilar é um módulo completo. Juntos, formam o sistema mais robusto de desenvolvimento masculino já compilado em português.</p>
+    </div>
+    <div class="mod-grid">
+      <div class="mod-card reveal">
+        <span class="mod-letter">C</span>
+        <span class="mod-icon"><i class="fas fa-crown"></i></span>
+        <div class="mod-title">C — Carisma &amp; Presença</div>
+        <p class="mod-desc">A presença que você emana antes de abrir a boca. Carisma não é dom — é uma habilidade construída com precisão.</p>
+        <ul class="mod-list">
+          <li>A anatomia da primeira impressão</li>
+          <li>Linguagem corporal de dominância</li>
+          <li>O silêncio como ferramenta de poder</li>
+          <li>Como entrar e dominar qualquer ambiente</li>
+        </ul>
+      </div>
+      <div class="mod-card reveal">
+        <span class="mod-letter">O</span>
+        <span class="mod-icon"><i class="fas fa-microphone"></i></span>
+        <div class="mod-title">O — Oratória &amp; Comunicação</div>
+        <p class="mod-desc">A arte de dizer o que precisa ser dito, da forma certa, na hora exata — sem soar artificial ou ensaiado.</p>
+        <ul class="mod-list">
+          <li>Storytelling masculino irresistível</li>
+          <li>Como criar tensão com palavras</li>
+          <li>Humor com propósito e impacto</li>
+          <li>A voz como instrumento de sedução</li>
+        </ul>
+      </div>
+      <div class="mod-card reveal">
+        <span class="mod-letter">D</span>
+        <span class="mod-icon"><i class="fas fa-chess-king"></i></span>
+        <div class="mod-title">D — Dominância &amp; Frame</div>
+        <p class="mod-desc">Quem controla o frame, controla a interação. Aprenda a nunca mais perder o seu — em nenhum contexto.</p>
+        <ul class="mod-list">
+          <li>O que é frame e por que é tudo</li>
+          <li>Como reagir à rejeição com poder</li>
+          <li>Assertividade versus agressividade</li>
+          <li>Nunca mais seja manipulado</li>
+        </ul>
+      </div>
+      <div class="mod-card reveal">
+        <span class="mod-letter">E</span>
+        <span class="mod-icon"><i class="fas fa-brain"></i></span>
+        <div class="mod-title">E — Emocionalidade &amp; Inteligência</div>
+        <p class="mod-desc">O homem que entende emoções humanas governa relacionamentos — e a si mesmo. Este módulo te torna esse homem.</p>
+        <ul class="mod-list">
+          <li>Psicologia feminina na prática</li>
+          <li>Apego, ansiedade e independência</li>
+          <li>Como criar conexão profunda real</li>
+          <li>Calibração emocional avançada</li>
+        </ul>
+      </div>
+      <div class="mod-card reveal">
+        <span class="mod-letter">X</span>
+        <span class="mod-icon"><i class="fas fa-rocket"></i></span>
+        <div class="mod-title">X — eXecução &amp; Ação</div>
+        <p class="mod-desc">Conhecimento sem ação é apenas curiosidade cara. Este módulo elimina a hesitação e te coloca em movimento.</p>
+        <ul class="mod-list">
+          <li>O protocolo de abordagem definitivo</li>
+          <li>Da conversa ao número em minutos</li>
+          <li>Como marcar encontros que acontecem</li>
+          <li>Escalada e liderança nos encontros</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════
+     REFERENCE BOOKS + MENTORS
+══════════════════════════════════════════ -->
+<section class="sec" id="mentores">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <div class="sep" style="justify-content:center"><div class="sep-l" style="max-width:90px"></div><div class="sep-d"></div><div class="sep-l" style="max-width:90px"></div></div>
+      <span class="sec-label">Conhecimento de Gigantes</span>
+      <h2 class="sec-title">Décadas de Sabedoria <span class="ink-text">Destiladas em Um Livro</span></h2>
+      <p style="color:var(--ink-65);max-width:620px;margin:0 auto">O C.O.D.E.X foi construído sobre os ombros dos maiores estudiosos da psicologia humana, poder e comportamento já existentes.</p>
+    </div>
+
+    <div class="books-track reveal">
+      <div class="ref-book">
+        <div class="rb-cover" style="background:linear-gradient(150deg,#1a0000,#4a0000)">
+          <div class="rb-icon">&#x1F451;</div>
+          <div class="rb-title" style="color:#FFD700">48 Leis do Poder</div>
+          <div class="rb-author" style="color:rgba(255,200,0,.7)">Robert Greene</div>
+        </div>
+        <div class="rb-label">Psicologia do Poder</div>
+      </div>
+      <div class="ref-book">
+        <div class="rb-cover" style="background:linear-gradient(150deg,#001500,#003a00)">
+          <div class="rb-icon">&#x2694;&#xFE0F;</div>
+          <div class="rb-title" style="color:#88ff88">A Arte da Guerra</div>
+          <div class="rb-author" style="color:rgba(100,200,100,.7)">Sun Tzu</div>
+        </div>
+        <div class="rb-label">Estratégia &amp; Tática</div>
+      </div>
+      <div class="ref-book">
+        <div class="rb-cover" style="background:linear-gradient(150deg,#00003a,#000066)">
+          <div class="rb-icon">&#x1F3AD;</div>
+          <div class="rb-title" style="color:#aabbff">A Arte da Sedução</div>
+          <div class="rb-author" style="color:rgba(130,160,255,.7)">Robert Greene</div>
+        </div>
+        <div class="rb-label">Sedução &amp; Atração</div>
+      </div>
+      <div class="ref-book">
+        <div class="rb-cover" style="background:linear-gradient(150deg,#1a1200,#3a2800)">
+          <div class="rb-icon">&#x1F3AE;</div>
+          <div class="rb-title" style="color:#FFD700">The Game</div>
+          <div class="rb-author" style="color:rgba(200,160,0,.7)">Neil Strauss</div>
+        </div>
+        <div class="rb-label">Sedução na Prática</div>
+      </div>
+      <div class="ref-book">
+        <div class="rb-cover" style="background:linear-gradient(150deg,#1a001a,#3a003a)">
+          <div class="rb-icon">&#x1F9E0;</div>
+          <div class="rb-title" style="color:#dd88ff">Leis da Natureza Humana</div>
+          <div class="rb-author" style="color:rgba(180,100,255,.7)">Robert Greene</div>
+        </div>
+        <div class="rb-label">Psicologia Humana</div>
+      </div>
+      <div class="ref-book">
+        <div class="rb-cover" style="background:linear-gradient(150deg,#001515,#002a2a)">
+          <div class="rb-icon">&#x1F531;</div>
+          <div class="rb-title" style="color:#88eedd">O Príncipe</div>
+          <div class="rb-author" style="color:rgba(100,200,180,.7)">Maquiavel</div>
+        </div>
+        <div class="rb-label">Poder &amp; Liderança</div>
+      </div>
+      <div class="ref-book">
+        <div class="rb-cover" style="background:linear-gradient(150deg,#1a0d00,#3a2000)">
+          <div class="rb-icon">&#x1F4AA;</div>
+          <div class="rb-title" style="color:#FF8C00">Mastery</div>
+          <div class="rb-author" style="color:rgba(255,140,0,.7)">Robert Greene</div>
+        </div>
+        <div class="rb-label">Maestria &amp; Excelência</div>
+      </div>
+      <div class="ref-book">
+        <div class="rb-cover" style="background:linear-gradient(150deg,#150000,#2a0010)">
+          <div class="rb-icon">&#x1F3AF;</div>
+          <div class="rb-title" style="color:#ff88cc">Como Falar com Qualquer Um</div>
+          <div class="rb-author" style="color:rgba(255,100,180,.7)">Leil Lowndes</div>
+        </div>
+        <div class="rb-label">Comunicação &amp; Carisma</div>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:4rem;text-align:center">
+      <span class="sec-label">Referências do Mercado Nacional</span>
+      <h3 style="font-size:clamp(1.3rem,3vw,2rem);margin-bottom:.5rem">
+        Curado com Base nos <span class="ink-text">Maiores Experts Brasileiros</span>
+      </h3>
+    </div>
+    <div class="mentor-grid">
+      <div class="mentor-c reveal">
+        <div class="mentor-av">FA</div>
+        <div class="mentor-name">Fe Alves</div>
+        <div class="mentor-role">Coach de Sedução &amp; Mentalidade</div>
+        <p class="mentor-desc">Um dos maiores especialistas em comportamento masculino do Brasil. Seus ensinamentos sobre mentalidade e frame formam a espinha dorsal do módulo de Dominância.</p>
+      </div>
+      <div class="mentor-c reveal">
+        <div class="mentor-av">NS</div>
+        <div class="mentor-name">Nerd Sedutor</div>
+        <div class="mentor-role">Especialista em Atração Masculina</div>
+        <p class="mentor-desc">Prova viva de que qualquer perfil de homem pode dominar a arte da atração. Seu método analítico e prático influenciou diretamente o módulo de Execução.</p>
+      </div>
+      <div class="mentor-c reveal">
+        <div class="mentor-av">RG</div>
+        <div class="mentor-name">Robert Greene</div>
+        <div class="mentor-role">Psicólogo &amp; Autor</div>
+        <p class="mentor-desc">O mestre do poder e estratégia humana. As 48 Leis do Poder e A Arte da Sedução permeiam cada capítulo do C.O.D.E.X com profundidade filosófica real.</p>
+      </div>
+      <div class="mentor-c reveal">
+        <div class="mentor-av">NS</div>
+        <div class="mentor-name">Neil Strauss</div>
+        <div class="mentor-role">Autor de "The Game"</div>
+        <p class="mentor-desc">O maior documentarista da psicologia de atração já produzido. "The Game" revelou ao mundo que sedução é habilidade — e o C.O.D.E.X aprofunda esse conhecimento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════════ -->
+<section class="sec sec-alt" id="depoimentos">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <span class="sec-label">Resultados Reais</span>
+      <h2 class="sec-title">O Que Homens Como Você <span class="ink-text">Estão Dizendo</span></h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-c reveal">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="quote">&ldquo;</div>
+        <p class="test-text">Em 3 semanas de aplicação, tive mais resultados do que em 2 anos tentando por conta própria. O módulo de Frame virou minha cabeça completamente.</p>
+        <div class="test-author"><div class="author-av">LM</div><div class="author-info"><strong>Lucas M., 24 anos</strong><span>São Paulo, SP</span></div></div>
+      </div>
+      <div class="test-c reveal">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="quote">&ldquo;</div>
+        <p class="test-text">Nunca tinha lido algo tão direto e aplicável. A parte de linguagem corporal e presença transformou como eu me comporto em qualquer ambiente.</p>
+        <div class="test-author"><div class="author-av">RF</div><div class="author-info"><strong>Rafael F., 29 anos</strong><span>Belo Horizonte, MG</span></div></div>
+      </div>
+      <div class="test-c reveal">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="quote">&ldquo;</div>
+        <p class="test-text">Estava na friendzone de uma garota há meses. Apliquei o C.O.D.E.X — em 2 semanas a dinâmica virou completamente. Obra-prima absoluta.</p>
+        <div class="test-author"><div class="author-av">GP</div><div class="author-info"><strong>Gabriel P., 22 anos</strong><span>Rio de Janeiro, RJ</span></div></div>
+      </div>
+      <div class="test-c reveal">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="quote">&ldquo;</div>
+        <p class="test-text">O módulo de Oratória mudou como eu me comunico — não só com mulheres, mas no trabalho, com amigos, em todo lugar. É um guia de vida completo.</p>
+        <div class="test-author"><div class="author-av">TK</div><div class="author-info"><strong>Thiago K., 31 anos</strong><span>Curitiba, PR</span></div></div>
+      </div>
+      <div class="test-c reveal">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="quote">&ldquo;</div>
+        <p class="test-text">Eu era o cara que passava horas no celular sem avanço nenhum. Agora tenho direção clara e confiança. O C.O.D.E.X é cirúrgico e preciso.</p>
+        <div class="test-author"><div class="author-av">MA</div><div class="author-info"><strong>Matheus A., 26 anos</strong><span>Porto Alegre, RS</span></div></div>
+      </div>
+      <div class="test-c reveal">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="quote">&ldquo;</div>
+        <p class="test-text">Investi em vários cursos antes. Nenhum chegou perto da profundidade e praticidade do C.O.D.E.X. Vale cada centavo — e muito mais.</p>
+        <div class="test-author"><div class="author-av">JV</div><div class="author-info"><strong>João V., 27 anos</strong><span>Fortaleza, CE</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════════
+     GUARANTEE
+══════════════════════════════════════════ -->
+<section class="sec" id="garantia">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:2.5rem">
+      <span class="sec-label">Sem Riscos</span>
+      <h2 class="sec-title">Compre com <span class="ink-text">Total Segurança</span></h2>
+    </div>
+    <div class="guar-box reveal">
+      <div class="guar-badge">
+        <span class="guar-num">7</span>
+        <span class="guar-lbl">Dias de<br>Garantia</span>
+      </div>
+      <div class="guar-text">
+        <h3>Garantia Total ou Seu Dinheiro de Volta</h3>
+        <p>Temos absoluta confiança no poder do <strong>C.O.D.E.X</strong>. Por isso, oferecemos <strong>7 dias completos de garantia incondicional</strong>: se por qualquer motivo você não ficar satisfeito com o conteúdo, basta enviar um e-mail e devolvemos 100% do seu investimento — sem burocracia, sem perguntas.</p>
+        <br>
+        <p>Você não está comprando um livro. Você está investindo em uma versão melhor de si mesmo. E essa transformação é <strong>garantida</strong> — ou seu dinheiro de volta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FINAL CTA — dark section
+══════════════════════════════════════════ -->
+<section id="acesso">
+  <div class="container">
+    <div class="cta-center">
+      <div class="reveal">
+        <span class="sec-label" style="color:rgba(255,255,255,.35)">Sua Decisão. Sua Transformação.</span>
+        <h2>O Homem Que Você<br>Pode Se Tornar<br><span class="white-grad">Começa Aqui.</span></h2>
+        <p>Enquanto você lê isso, outros homens estão aplicando o C.O.D.E.X. A questão não é <em>se</em> você vai mudar — é <em>quando</em>.</p>
+
+        <div class="countdown-row">
+          <div class="cd-item"><span class="cd-num" id="cdH">02</span><span class="cd-lbl">Horas</span></div>
+          <div class="cd-item"><span class="cd-num" id="cdM">47</span><span class="cd-lbl">Min</span></div>
+          <div class="cd-item"><span class="cd-num" id="cdS">33</span><span class="cd-lbl">Seg</span></div>
+        </div>
+        <p style="font-size:.72rem;color:rgba(255,255,255,.26);margin-top:-1rem;margin-bottom:2rem">&#9888; Oferta de lançamento. Encerra em breve.</p>
+
+        <div class="price-box">
+          <p class="price-old">De R$ 67,90</p>
+          <div class="price-now">R$ 34,90</div>
+          <p class="price-inst">pagamento único &middot; acesso imediato</p>
+          <ul class="inc-list">
+            <li><i class="fas fa-check-circle"></i>Ebook C.O.D.E.X — Código Masculino</li>
+            <li><i class="fas fa-check-circle"></i>Os 5 Pilares do Homem de Alto Valor</li>
+            <li><i class="fas fa-check-circle"></i>Protocolo de Abordagem Definitivo</li>
+            <li><i class="fas fa-check-circle"></i>Acesso Vitalício + Atualizações</li>
+          </ul>
+          <a href="https://pay.cakto.com.br/a5exsh2_883664" class="btn btn-white" style="width:100%;justify-content:center;font-size:.95rem;padding:1.2rem 2rem" target="_blank" rel="noopener">
+            <i class="fas fa-unlock"></i>&nbsp;QUERO MEU ACESSO AGORA
+          </a>
+          <p class="cta-disc">
+            <i class="fas fa-shield-alt"></i>&nbsp;Compra 100% Segura &nbsp;&#183;&nbsp; 7 Dias de Garantia &nbsp;&#183;&nbsp; Acesso Imediato<br>
+            <i class="fab fa-pix"></i>&nbsp;PIX &nbsp;&#183;&nbsp; Cartão de Crédito &nbsp;&#183;&nbsp; Boleto Bancário
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="foot-logo">C.O.D.E.X</div>
+    <p>&copy; 2024 Código Masculino &nbsp;&#183;&nbsp; Todos os direitos reservados</p>
+    <p style="margin-top:.4rem">Este produto é de natureza educacional. Os resultados variam de acordo com o esforço e dedicação de cada indivíduo.</p>
+    <p style="margin-top:.4rem">
+      <a href="#">Termos de Uso</a> &nbsp;&#183;&nbsp;
+      <a href="#">Política de Privacidade</a> &nbsp;&#183;&nbsp;
+      <a href="https://pay.cakto.com.br/a5exsh2_883664" target="_blank" rel="noopener">Suporte</a>
+    </p>
+  </div>
+</footer>
+
+<div class="float-bar" id="floatBar">
+  <div class="float-bar-text">
+    <strong>C.O.D.E.X</strong> — De R$ 67,90 por apenas <strong>R$ 34,90</strong> &nbsp;&#183;&nbsp; Oferta por tempo limitado
+  </div>
+  <a href="https://pay.cakto.com.br/a5exsh2_883664" class="btn btn-dark" style="padding:.65rem 1.4rem;font-size:.78rem;white-space:nowrap" target="_blank" rel="noopener">
+    Acessar Agora &rarr;
+  </a>
+</div>
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════ -->
+<script>
+/* ── PARTICLES (dark on white) ── */
+(function(){
+  const canvas=document.getElementById('pcanvas'),ctx=canvas.getContext('2d');
+  let W,H,pts=[];
+  function rnd(a,b){return a+Math.random()*(b-a)}
+  function newPt(){return{x:rnd(0,W),y:rnd(0,H),r:rnd(0.5,2),vx:rnd(-.12,.12),vy:rnd(-.4,-.08),alpha:rnd(.05,.28)}}
+  function init(){
+    W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight;
+    const n=Math.min(90,Math.floor(W*H/14000));
+    pts=[];for(let i=0;i<n;i++)pts.push(newPt());
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(0,0,0,${p.alpha})`;ctx.fill();
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.y<-5)p.y=H+5;
+      if(p.x<-5)p.x=W+5;
+      if(p.x>W+5)p.x=-5;
+    });
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',init);
+  init();draw();
+})();
+
+/* ── NAVBAR ── */
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+  navbar.classList.toggle('scrolled',window.scrollY>60);
+  document.getElementById('floatBar').classList.toggle('show',window.scrollY>500);
+},{passive:true});
+
+/* ── HAMBURGER ── */
+const hbg=document.getElementById('hamburger'),mob=document.getElementById('mobMenu');
+hbg.addEventListener('click',()=>{
+  hbg.classList.toggle('open');mob.classList.toggle('open');
+  document.body.style.overflow=mob.classList.contains('open')?'hidden':'';
+});
+mob.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  hbg.classList.remove('open');mob.classList.remove('open');document.body.style.overflow='';
+}));
+
+/* ── SCROLL REVEAL ── */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target)}});
+},{threshold:0.12});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>obs.observe(el));
+
+/* ── COUNTDOWN ── */
+(function(){
+  const end=Date.now()+(2*3600+47*60+33)*1000;
+  const pad=n=>String(n).padStart(2,'0');
+  function tick(){
+    const d=Math.max(0,end-Date.now());
+    document.getElementById('cdH').textContent=pad(Math.floor(d/3600000));
+    document.getElementById('cdM').textContent=pad(Math.floor((d%3600000)/60000));
+    document.getElementById('cdS').textContent=pad(Math.floor((d%60000)/1000));
+    if(d>0)setTimeout(tick,1000);
+  }
+  tick();
+})();
+
+/* ── BOOK MOUSE TILT ── */
+(function(){
+  const book=document.getElementById('book3d');
+  if(!book)return;
+  const wrap=book.closest('.book-wrap');
+  let tRX=8,tRY=-20,cRX=8,cRY=-20,hov=false;
+
+  wrap.addEventListener('mousemove',e=>{
+    hov=true;book.style.animationPlayState='paused';
+    const r=wrap.getBoundingClientRect();
+    const dx=(e.clientX-(r.left+r.width/2))/(r.width/2);
+    const dy=(e.clientY-(r.top+r.height/2))/(r.height/2);
+    tRY=-20+dx*32;tRX=8-dy*14;
+  });
+  wrap.addEventListener('mouseleave',()=>{
+    hov=false;book.style.animationPlayState='running';tRX=8;tRY=-20;
+  });
+  wrap.addEventListener('touchmove',e=>{
+    const t=e.touches[0],r=wrap.getBoundingClientRect();
+    tRY=-20+((t.clientX-(r.left+r.width/2))/(r.width/2))*20;
+    tRX=8-((t.clientY-(r.top+r.height/2))/(r.height/2))*10;
+  },{passive:true});
+
+  function loop(){
+    if(hov){
+      cRX+=(tRX-cRX)*.09;cRY+=(tRY-cRY)*.09;
+      book.style.transform=`rotateX(${cRX}deg) rotateY(${cRY}deg)`;
+    }
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+/* ── SMOOTH SCROLL ── */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-68,behavior:'smooth'})}
+  });
+});
+</script>
+</body>
+</html>
